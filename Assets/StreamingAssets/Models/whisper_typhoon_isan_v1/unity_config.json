@@ -1,0 +1,13 @@
+{
+  "model_type": "whisper_onnx",
+  "dialect": "isan",
+  "model_name": "typhoon_whisper_isan",
+  "d_model": 1024,
+  "vocab_size": 51865,
+  "num_mel_bins": 80,
+  "sample_rate": 16000,
+  "prompt_text": "บทสนทนาภาษาถิ่นอีสาน เว้าอีสาน แซ่บหลาย เด้อ บ่แม่น ข้อย เจ้า เฮา สบายดี ฮั้ว เซื่อ ซ่อย ฮู้ ฮัก ฮ้อน กินเข้า บ่เอาดอก",
+  "language": "th",
+  "encoder_file": "onnx/encoder_model_int8.onnx",
+  "decoder_file": "onnx/decoder_model_int8.onnx"
+}

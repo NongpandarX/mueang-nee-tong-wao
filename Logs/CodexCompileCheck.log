@@ -1,0 +1,23 @@
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 1244)
+VBCSCompiler prewarm took 14.14 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/respin/6000.6.0f1-fa21a270ab12' branch; Version is '6000.6.0f1 (f7f8ed4d1e24) revision 16251117'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Hasaki" at "2026-10-15T23:37:22.4850184Z"
+OS: 'Windows 11  (10.0.26200) CoreSingleLanguage' Language: 'th' Physical Memory: 15724 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-15T23:37:22Z
+
+COMMAND LINE ARGUMENTS:
+E:\Unity\6000.6.0f1\Editor\Unity.exe
+-batchmode
+-nographics
+-projectPath
+E:\ProjectCS
+-quit
+-logFile
+E:\ProjectCS\Logs\CodexCompileCheck.log
+Successfully changed project path to: E:\ProjectCS
+E:/ProjectCS
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 1
