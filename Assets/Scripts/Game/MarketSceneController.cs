@@ -1,17 +1,16 @@
 using UnityEngine;
 
 /// <summary>Connects the saved market scene without generating its world or UI.</summary>
-[RequireComponent(typeof(PlayerAndWorldController), typeof(ShopDemoController), typeof(OfflineOnnxSpeech))]
+[DefaultExecutionOrder(100)]
+[RequireComponent(typeof(PlayerAndWorldController), typeof(ShopDemoController))]
 public sealed class MarketSceneController : MonoBehaviour
 {
     private ShopDemoController shop;
     private void Start()
     {
         var world = GetComponent<PlayerAndWorldController>();
-        var speech = GetComponent<OfflineOnnxSpeech>();
         shop = GetComponent<ShopDemoController>();
-        shop.BuildUI(transform, speech, world);
-        speech.Configure(shop.RecognizedTranscriptText, shop.SpeechStatusText);
+        shop.BuildUI(transform, world);
     }
     private void Update()
     {
@@ -38,3 +37,4 @@ public sealed class MarketSceneController : MonoBehaviour
         Cursor.visible = true;
     }
 }
+

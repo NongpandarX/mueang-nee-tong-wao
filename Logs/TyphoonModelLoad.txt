@@ -1,2 +1,0 @@
-PASS: กำลังใช้ Typhoon Whisper Isan v1 (Medium INT8)
-Scene selection saved. ONNX sessions and tokenizer initialized; no microphone/inference accuracy test.

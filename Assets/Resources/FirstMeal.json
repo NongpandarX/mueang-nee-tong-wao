@@ -1,0 +1,467 @@
+{
+  "lines": [
+    {
+      "id": "ch_home",
+      "text": {
+        "central": "หิวข้าวไหม? ป้าฝากไปซื้อตำซั่วหนึ่งจาน ไม่เผ็ด จากร้านป้าแสงนะ",
+        "isan": "หิวข้าวบ่? ป้าฝากซื้อตำซั่วหนึ่งจาน บ่เผ็ด จากร้านป้าแสงเด้อ",
+        "north": "หิวข้าวก่อ? ฝากซื้อตำซั่วหนึ่งจาน บ่าเผ็ดเน้อ",
+        "south": "หิวข้าวหม้าย? ฝากซื้อตำซั่วหนึ่งจาน ไม่เผ็ดนะ"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ได้เลยครับ"
+          },
+          "next": null,
+          "action": "Accept",
+          "unlock": "hungry"
+        }
+      ]
+    },
+    {
+      "id": "ch_guide",
+      "text": {
+        "central": "จะไปไหนหรือ? บอกชื่อร้านให้ลุงหน่อย"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ร้านป้าแสงอยู่ที่ไหนครับ?",
+            "isan": "ร้านป้าแสงอยู่ไสครับ?",
+            "north": "ร้านป้าแสงอยู่ตี้ไหนครับ?",
+            "south": "ร้านป้าแสงอยู่ไหนครับ?"
+          },
+          "next": "ch_directions",
+          "action": "Directions",
+          "unlock": "where"
+        },
+        {
+          "label": {
+            "central": "ผมกำลังหาร้านครับ"
+          },
+          "next": "ch_guide_clarify"
+        }
+      ]
+    },
+    {
+      "id": "ch_guide_clarify",
+      "text": {
+        "central": "จะไปร้านไหนล่ะ?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ร้านป้าแสงครับ"
+          },
+          "next": "ch_directions",
+          "action": "Directions",
+          "unlock": "where"
+        }
+      ]
+    },
+    {
+      "id": "ch_directions",
+      "text": {
+        "central": "ร้านป้าแสงอยู่ฝั่งขวาของตลาด พอไปถึงทางแยกให้มองหาป้ายร้านอาหาร เปิดแผนที่ด้วย M ได้เลย"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_order",
+      "text": {
+        "central": "รับเมนูอะไรดีจ๊ะ?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ขอตำซั่วครับ"
+          },
+          "next": "ch_quantity",
+          "action": null,
+          "unlock": "tamsua"
+        },
+        {
+          "label": {
+            "central": "ขอข้าวเหนียวครับ"
+          },
+          "next": "ch_wrong_order"
+        }
+      ]
+    },
+    {
+      "id": "ch_wrong_order",
+      "text": {
+        "central": "ลองดูรายการที่ป้าคำฝากมา วันนี้ต้องสั่งตำซั่วจ้ะ"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ขอตำซั่วครับ"
+          },
+          "next": "ch_quantity",
+          "action": null,
+          "unlock": "tamsua"
+        }
+      ]
+    },
+    {
+      "id": "ch_quantity",
+      "text": {
+        "central": "เอากี่จานจ๊ะ?",
+        "isan": "เอาจักจานจ้า?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "หนึ่งจานครับ"
+          },
+          "next": "ch_spice"
+        },
+        {
+          "label": {
+            "central": "สองจานครับ"
+          },
+          "next": "ch_wrong_quantity"
+        }
+      ]
+    },
+    {
+      "id": "ch_wrong_quantity",
+      "text": {
+        "central": "ป้าคำฝากแค่หนึ่งจานจ้ะ"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "หนึ่งจานครับ"
+          },
+          "next": "ch_spice"
+        }
+      ]
+    },
+    {
+      "id": "ch_spice",
+      "text": {
+        "central": "ตำซั่วหนึ่งจาน เอาเผ็ดแค่ไหนจ๊ะ?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ไม่เผ็ดครับ",
+            "isan": "บ่เผ็ดครับ",
+            "north": "บ่าเผ็ดครับ",
+            "south": "ไม่เผ็ดครับ"
+          },
+          "next": "ch_ingredient",
+          "action": "Order",
+          "unlock": "mild"
+        },
+        {
+          "label": {
+            "central": "เผ็ดมากครับ"
+          },
+          "next": "ch_wrong_spice"
+        }
+      ]
+    },
+    {
+      "id": "ch_wrong_spice",
+      "text": {
+        "central": "ป้าคำขอแบบไม่เผ็ด ลองเลือกอีกทีจ้ะ"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ไม่เผ็ดครับ",
+            "isan": "บ่เผ็ดครับ",
+            "north": "บ่าเผ็ดครับ"
+          },
+          "next": "ch_ingredient",
+          "action": "Order",
+          "unlock": "mild"
+        }
+      ]
+    },
+    {
+      "id": "ch_ingredient",
+      "text": {
+        "central": "ป้าจดตำซั่ว 1 จาน ไม่เผ็ดไว้แล้ว มะละกอหมดพอดี นี่เงิน 20 บาท ฝากซื้อจากพี่บัวหนึ่งลูกนะ"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_bua",
+      "text": {
+        "central": "วันนี้จะเอาอะไรจ๊ะ?",
+        "isan": "มื้อนี้สิเอาหยังจ้า?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ขอซื้อมะละกอครับ",
+            "isan": "ขอซื้อบักหุ่งครับ",
+            "north": "ขอซื้อบะก้วยเต้ดครับ",
+            "south": "ขอซื้อลอกอครับ"
+          },
+          "next": "ch_bua_quantity",
+          "action": null,
+          "unlock": "papaya"
+        },
+        {
+          "label": {
+            "central": "ขอคำใบ้ครับ"
+          },
+          "next": "ch_hint",
+          "action": null,
+          "unlock": "papaya"
+        },
+        {
+          "label": {
+            "central": "ลูกละเท่าไรครับ?"
+          },
+          "next": "ch_price",
+          "action": null,
+          "unlock": "price"
+        }
+      ]
+    },
+    {
+      "id": "ch_hint",
+      "text": {
+        "central": "วันนี้ต้องซื้อมะละกอหนึ่งลูก",
+        "isan": "บักหุ่งแปลว่ามะละกอ วันนี้ต้องซื้อหนึ่งลูก",
+        "north": "บะก้วยเต้ดแปลว่ามะละกอ วันนี้ต้องซื้อหนึ่งลูก",
+        "south": "ลอกอแปลว่ามะละกอ วันนี้ต้องซื้อหนึ่งลูก"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "กลับไปเลือก"
+          },
+          "next": "ch_bua"
+        }
+      ]
+    },
+    {
+      "id": "ch_price",
+      "text": {
+        "central": "ลูกละ 20 บาทจ้ะ"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "กลับไปเลือก"
+          },
+          "next": "ch_bua"
+        }
+      ]
+    },
+    {
+      "id": "ch_bua_quantity",
+      "text": {
+        "central": "เอากี่ลูกจ๊ะ?",
+        "isan": "เอาจักลูกจ้า?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "หนึ่งลูกครับ"
+          },
+          "next": "ch_confirm"
+        },
+        {
+          "label": {
+            "central": "สองลูกครับ"
+          },
+          "next": "ch_hint"
+        }
+      ]
+    },
+    {
+      "id": "ch_confirm",
+      "text": {
+        "central": "มะละกอ 1 ลูก ราคา 20 บาท ยืนยันซื้อไหม?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ยืนยันซื้อ"
+          },
+          "next": "ch_receipt",
+          "action": "Buy",
+          "unlock": "papaya"
+        },
+        {
+          "label": {
+            "central": "ขอคิดดูก่อน"
+          },
+          "next": "ch_bua"
+        }
+      ]
+    },
+    {
+      "id": "ch_receipt",
+      "text": {
+        "central": "ได้แล้วจ้ะ เอาไปส่งที่ร้านป้าแสงได้เลย"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_return",
+      "text": {
+        "central": "ได้วัตถุดิบมาหรือยัง? ตำซั่วหนึ่งจานไม่เผ็ด ราคา 30 บาทจ้ะ"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ได้มะละกอมาแล้วครับ",
+            "isan": "ได้บักหุ่งมาแล้วครับ",
+            "north": "ได้บะก้วยเต้ดมาแล้วครับ",
+            "south": "ได้ลอกอมาแล้วครับ"
+          },
+          "next": "ch_cook",
+          "action": "Cook"
+        }
+      ]
+    },
+    {
+      "id": "ch_cook",
+      "text": {
+        "central": "ป้าเอามะละกอไปตำเรียบร้อยแล้ว นี่ถุงตำซั่ว 1 จาน เอากลับไปให้ป้าคำได้เลย"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_dinner",
+      "text": {
+        "central": "กลับมาแล้วหรือ? เอาถุงอาหารมาวางบนโต๊ะได้เลย"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "เอาอาหารมาแล้วครับ"
+          },
+          "next": "ch_evening",
+          "action": "Dinner"
+        }
+      ]
+    },
+    {
+      "id": "ch_evening",
+      "text": {
+        "central": "ขอบใจจ้ะ มากินข้าวด้วยกัน พรุ่งนี้พี่บัวจะไปส่งผักที่ตลาดริมน้ำ ลองไปถามดูนะ"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_invite",
+      "text": {
+        "central": "วันนี้ไปตลาดริมน้ำด้วยกันไหม?",
+        "isan": "มื้อนี้ไปตลาดนำกันบ่?"
+      },
+      "choices": [
+        {
+          "label": {
+            "central": "ไปด้วยครับ"
+          },
+          "next": "ch_finish",
+          "action": "UnlockMarket"
+        },
+        {
+          "label": {
+            "central": "ขอเดินดูเมืองก่อนครับ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_finish",
+      "text": {
+        "central": "เปิดเส้นทางตลาดริมน้ำแล้ว ไปที่ประตูเหนือหมู่บ้านได้เลย"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_wait",
+      "text": {
+        "central": "ทำตามเป้าหมายบนหน้าจอก่อน แล้วค่อยกลับมาคุยกันนะ"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_gate",
+      "text": {
+        "central": "ทางเข้าตลาดริมน้ำยังปิดอยู่ พี่บัวจะพาไปเมื่อพร้อม"
+      },
+      "choices": []
+    },
+    {
+      "id": "ch_market",
+      "text": {
+        "central": "เดินขึ้นสะพานไม้ไปที่ท่าน้ำ พี่บัวจอดรถเข็นรออยู่"
+      },
+      "choices": []
+    }
+  ],
+  "words": [
+    {
+      "id": "hungry",
+      "term": {
+        "central": "หิวข้าวไหม",
+        "isan": "หิวข้าวบ่",
+        "north": "หิวข้าวก่อ",
+        "south": "หิวข้าวหม้าย"
+      },
+      "meaning": "ใช้ถามว่าอีกฝ่ายหิวหรือยัง",
+      "example": {
+        "central": "หิวข้าวไหม ครับ",
+        "isan": "หิวข้าวบ่ ครับ",
+        "north": "หิวข้าวก่อ ครับ",
+        "south": "หิวข้าวหม้าย ครับ"
+      }
+    },
+    {
+      "id": "where",
+      "term": {
+        "central": "อยู่ที่ไหน",
+        "isan": "อยู่ไส",
+        "north": "อยู่ตี้ไหน",
+        "south": "อยู่ไหน"
+      },
+      "meaning": "ใช้ถามตำแหน่ง",
+      "example": {
+        "central": "อยู่ที่ไหน ครับ",
+        "isan": "อยู่ไส ครับ",
+        "north": "อยู่ตี้ไหน ครับ",
+        "south": "อยู่ไหน ครับ"
+      }
+    },
+    {
+      "id": "tamsua",
+      "term": {
+        "central": "ตำซั่ว"
+      },
+      "meaning": "ส้มตำใส่ขนมจีน",
+      "example": {
+        "central": "ตำซั่ว ครับ"
+      }
+    },
+    {
+      "id": "mild",
+      "term": {
+        "central": "ไม่เผ็ด",
+        "isan": "บ่เผ็ด",
+        "north": "บ่าเผ็ด",
+        "south": "ไม่เผ็ด"
+      },
+      "meaning": "ใช้บอกระดับความเผ็ด",
+      "example": {
+        "central": "ไม่เผ็ด ครับ",
+        "isan": "บ่เผ็ด ครับ",
+        "north": "บ่าเผ็ด ครับ",
+        "south": "ไม่เผ็ด ครับ"
+      }
+    }
+  ]
+}

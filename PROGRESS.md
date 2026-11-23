@@ -115,3 +115,102 @@ Updated: 2026-10-16 (Asia/Bangkok)
 - Added /Library/ so Unity-generated ArtifactDB and cache data are excluded from commits.
 - Verified git check-ignore: Typhoon encoder/decoder and Library/ArtifactDB are ignored; model config and ONNX .meta remain trackable.
 
+
+## 2026-10-27 — Expand village map
+- In progress: enlarge saved BanBuaMarket scene, retain existing player/shop/UI/model, add village houses, trees and paths using editable Unity primitives. Applying only to the saved main scene when it has no unsaved edits. Next: create materials and scene objects through Unity Editor and verify scene opens.
+- Added Assets/Editor/VillageMapExpansion.cs: one-shot scene expansion for 80x80 ground, existing boundary relocation, 8 houses, 34 trees, connected paths and a well. Material assets created by the Editor. Awaiting Unity script import and scene save; no gameplay test claimed.
+
+- Done: Unity 6000.6.0f1 compiled editor tool and saved Assets/Scenes/BanBuaMarket.unity with 80x80 terrain, 8 decorative houses, 34 trees, connected roads, a well, and moved boundary walls. Objects are organized under Village Expansion with persistent Materials/Village assets. Existing Market Systems, NPC, player, shop, UI and Typhoon model selection retained.
+- Checked saved scene and Unity Console: VILLAGE_EXPANSION_SAVED; no compile errors visible. Entered Play Mode, observed the expanded village and HUD render, then returned to Edit Mode. Walking, collision and voice purchase were not manually exercised in this pass. Houses have collision and decorative doorways, no interiors.
+- Files: updated Assets/Scenes/BanBuaMarket.unity and README.md; added Assets/Editor/VillageMapExpansion.cs and Assets/Materials/Village/*.mat plus Unity metadata. To inspect: open BanBuaMarket in Unity, expand Village Expansion in Hierarchy, press Play and walk with WASD; E near shop opens dialogue.
+
+
+## 2026-10-27 — Accept and turn in quest
+- In progress: add a separate quest giver, explicit accept and turn-in interaction, and quest state tied to inventory. Purchasing is gated until the quest is accepted; completing the quest consumes one papaya. Keep the shop's speech and text paths. Next: implement UI, persist NPC in scene, validate state transitions and Unity compile.
+ - Implemented explicit quest state, gating purchases before accept, one-papaya turn-in, closest-NPC interaction, quest dialogue/buttons and changing HUD. Added Editor setup for quest giver in the saved village. Unity import, scene save and quest-flow verification pending.
+- Pure C# quest-state check passed: purchase blocked before acceptance, turn-in rejected without an item, two-turn purchase sets ready state, turn-in consumes one fruit, repeated turn-in blocked, reset restores initial state. Unity scene/Play Mode verification still pending.
+- Unity compiled quest scripts and saved Quest Giver NPC in BanBuaMarket (QUEST_GIVER_SCENE_SAVED). Adjusting placement to be visible from the player starting view; updated existing Play Mode validation to check acceptance, gated purchase and delivery. Retest pending.
+- Quest giver saved in starting area at (-3, 1, -2), with Thai label and yellow capsule; scene compiled. Triggering updated existing Play Mode check for quest flow and shop UI.
+- Updated and ran Unity Play Mode quest-flow validation successfully (MARKET_PLAY_VALIDATION_PASSED): acceptance, pre-accept purchase refusal, buy, turn-in, no double turn-in, reset, price/cash/stock/cancel. Follow-up checks quest UI button listeners as well. Microphone accuracy not tested.
+
+- Final Unity Play Mode validation passed again after invoking actual Quest action UI button listeners for accept and turn-in; shop text submit, reset, price, insufficient cash/stock, cancel and dialogue lock also passed. Unity Console showed no errors. NPC is saved and visible near starting path; tests used simulated text, not real microphone speech. Manual WASD/E and real-voice purchase remain to be exercised by a player. Updated README with exact sequence and new quest state.
+- Files changed: Assets/Scripts/Demo/PapayaShopState.cs, PlayerAndWorldController.cs, ShopConversationInterpreter.cs, ShopDemoController.cs, Assets/Editor/MarketPlayValidation.cs, Assets/Scenes/BanBuaMarket.unity, README.md, PROGRESS.md. Added QuestGiverSceneSetup.cs, QuestGiverPositionSetup.cs and Assets/Materials/Village/Quest Giver.mat and Unity metadata. UI is created at runtime on the existing Canvas.
+
+
+## 2026-10-28 — Village visual polish
+- In progress: preserve existing map, player, quest, shop and collision while adding stylized roofs, house details, tree foliage, shop dressing, scenery and softer lighting using primitive meshes and persistent materials. Apply in Unity Editor only when the scene is saved and not in Play Mode. Next: inspect actual scene and verify no effect on quest flow.
+- Added VillageVisualPolish Editor tool: authored palette/materials, pitched roof and timber details, layered tree crowns, striped market awning, flowers/benches/props and softer lighting/fog. All additional visual geometry is collider-free; existing collision is retained. Waiting for Unity import, scene save and visual/play validation.
+- Saved first visual pass in Unity: roofs, layered foliage, dressed shop, flowers and atmospheric light. Added character visual polish tool to give the three existing capsule characters heads, hands, hair and clothing details while preserving their colliders and identity. Final visual and quest-flow verification pending.
+- Unity saved visual pass and character details. Observed initial Game view and adjusted head height/quest label for readability. Visual pieces have no added gameplay colliders, original player/shop/quest components and scene references are retained. Re-running existing Play Mode quest-flow check after artwork changes.
+
+- Final: Unity 6000.6.0f1 saved stylized village art and character details into BanBuaMarket; verified Game view visually, fixed character head/quest label height, and passed existing MARKET_PLAY_VALIDATION_PASSED after changes (quest accept, purchase, turn-in, reset, UI and dialogue lock). Console reported no new compile errors. No real microphone or manual walking/collision test performed.
+- Files: updated Assets/Scenes/BanBuaMarket.unity and README.md; added Assets/Editor/VillageVisualPolish.cs, VillageCharacterPolish.cs, VillageCharacterHeadAdjustment.cs and Assets/Materials/VisualPolish/*.mat plus Unity metadata. Existing colliders retained; decoration has no collider. Scene backup before visual pass: E:/Codex/2026-09-16/BanBuaMarket-before-visual-polish.unity.
+
+
+## 2026-10-28 — Fix house gables and improve UI
+- In progress: preserve existing house roof panels, colliders and scene wiring; add persistent closed gable mesh to the front and back of each house. Restyle existing uGUI HUD and shop controls in place, and style the runtime quest window consistently. Next: import scene changes, inspect roof/UI and verify quest-flow interactions.
+- Added VillageRoofRepair Editor tool to insert shared, saved front/back gable mesh under each existing roof, matching the house wall color and preserving collisions. Unity import/save and visual review pending.
+- House gable repair saved in Unity for all 8 homes. Implemented VillageUiTheme to style existing uGUI HUD, shop dialog and runtime quest dialog without replacing elements/listeners; editor scene styling and Play Mode checks remain.
+- Unity saved HUD/shop styling in place and runtime quest panel theme. Starting Play Mode validation with front-of-house roof view and quest/shop UI captures, plus button and quest state checks.
+
+- Done: added Assets/Art/HouseGable.asset, applied closed front/back gable walls to all 8 houses, matching wall materials and preserving existing collision. Saved scene in Unity; viewed Logs/RoofRepairPreview.png from Play Mode and confirmed the opening is closed.
+- Updated existing HUD/shop uGUI in place and applied matching theme to runtime quest panel with Assets/Scripts/Game/VillageUiTheme.cs; quest/shop callbacks and references preserved. Added Assets/Editor/VillageUiThemeSetup.cs, VillageRoofRepair.cs and UiRoofPlayValidation.cs plus Unity metadata.
+- Unity Play Mode validation passed at 1280x720: exactly one EventSystem, Canvas GraphicRaycaster, quest acceptance button, text purchase, quest turn-in and dialogue unlock. Logs/QuestUiPreview.png and Logs/ShopUiPreview.png were visually inspected for readability/layout. No real microphone speech or other aspect ratios tested; actual speech accuracy remains unverified. Scene backup: E:/Codex/2026-09-16/BanBuaMarket-before-roof-ui.unity.
+
+
+## 2026-10-28 — New asset-based village scene
+- Inspected newly imported RPGPP_LT environment/building/props and Polytope Studio nature/character packs; existing project uses URP. In progress: create a separate playable scene using imported prefabs and compatible material copies while preserving BanBuaMarket and quest/speech systems. Next: assemble and verify actual Unity rendering, collisions and quest flow.
+- Extracted three URP 17 shader copies from the imported Polytope package into Assets/Art/AssetVillageShaders with renamed shader identifiers, preserving original imported assets. Planning material copies for RPGPP atlas and Polytope prefab instances so source packages remain untouched.
+- Added AssetVillageSceneBuilder to copy the existing scene to BanBuaVillageAssets, instantiate imported houses/trees/market props and character prefabs, create URP-compatible material copies, and preserve quest/player/UI/speech systems. Pending Unity import, material/scale inspection, collision and quest-flow checks.
+- BanBuaVillageAssets saved and set as first enabled build scene; original BanBuaMarket retained. Unity Game view confirms imported RPGPP houses, Polytope trees/characters and URP shader copies render without magenta. Character prefabs have no animation controller and currently use T-pose; adjusting their idle pose and removing old primitive obstacles in the new scene before validation.
+- Saved natural idle poses for imported characters, removed gray primitive obstacles and moved the quest giver for visibility in the new scene. Added existing Play Mode regression checks for new scene asset references, blocking house collider and walkable road; quest/voice UI checks retained.
+
+- Completed and saved Assets/Scenes/BanBuaVillageAssets.unity as a separate scene and the first enabled Build Settings scene. The prior BanBuaMarket remains intact and disabled in build. Asset Village includes 8 RPGPP house prefabs, 26 Polytope fruit trees, RPGPP market props, three Polytope humanoid prefabs, adapted URP material copies and three URP shader copies extracted from the user's package. Existing player/shop/quest/UI/speech components and Typhoon model selection retained.
+- Unity Play Mode MARKET_PLAY_VALIDATION_PASSED for new scene: imported character references, a house collider blocks movement, a road is walkable, quest acceptance, gated purchase, price, funds, stock, cancel, quest turn-in and reset. Game view and Logs/MarketPlayValidation.png inspected; materials display normally after shader compilation. Test used typed input; microphone speech was not retested.
+- Imported humanoid prefabs lack animation controllers; arms were posed down so they do not T-pose, but characters still move without walk animation. The prefabs depict a generic stylized village, not verified culturally specific Isan architecture.
+- Added Assets/Editor/AssetVillageSceneBuilder.cs and AssetVillageCharacterPose.cs, Assets/Art/AssetVillageShaders/*.shader, Assets/Materials/AssetVillage/*.mat and Unity metadata; updated MarketPlayValidation.cs, README.md and Build Settings. Scene is open in Unity Edit Mode.
+
+
+## 2026-10-28 — Player walk animation
+- Inspected imported Polytope humanoid rig. No .anim clips or Animator Controller are present for the character; model was saved in a posed idle state with its Animator disabled. Implementing a procedural walk cycle on the existing bones, driven by actual character displacement, with idle blending and no extra root movement. Scene attachment and Play Mode motion/collision/dialogue verification pending.
+- Added PlayerWalkAnimator (actual displacement-based procedural arm/leg/knee gait, idle blending, dialogue lock and teleport guard) and a scene setup tool. Unity compile, component attachment, visual gait and movement/collision/quest regression remain pending.
+- Unity saved PlayerWalkAnimator on the imported player rig. Starting Play Mode checks for leg motion while moving, return to idle, paused dialogue, stopping against a building, and a screenshot of the moving pose.
+- Unity Play Mode PLAYER_WALK_VALIDATION_PASSED: actual controller movement rotates leg bones, idle returns to rest, locked dialogue suppresses walking, and pushing against a house collider returns animation to idle. Screenshot Logs/WalkAnimationPreview.png inspected. Starting existing shop/quest regression check.
+
+- Done: attached Assets/Scripts/Game/PlayerWalkAnimator.cs to the saved player in BanBuaVillageAssets. Procedural arm, upper-leg and knee rotations use actual horizontal displacement, blend to idle, and suppress movement cycles during dialogue or teleport. No root motion or collider changes.
+- Unity Play Mode PLAYER_WALK_VALIDATION_PASSED for gait/bone movement, idle, dialogue lock and wall collision; walking pose inspected in Logs/WalkAnimationPreview.png. Existing MARKET_PLAY_VALIDATION_PASSED again for quest accept, buy, turn-in, reset and collision/road. Simulated controller movement was tested; manual WASD and real microphone audio were not exercised in this pass.
+- Files: Assets/Scripts/Game/PlayerWalkAnimator.cs, Assets/Editor/PlayerWalkSetup.cs, Assets/Editor/WalkAnimationPlayValidation.cs and metadata; updated BanBuaVillageAssets.unity, MarketPlayValidation.cs, README.md and PROGRESS.md. NPC characters remain static; this gait is generated by code rather than an imported animation clip.
+
+
+## ระบบภาษาและบทสนทนา
+- วางข้อมูลคำศัพท์และบทสนทนาสี่ตัวเลือกภาษาที่ Assets/Resources/VillageLanguage.json แล้ว เหลือเชื่อมหน้าร้านและคลังคำศัพท์ ทดสอบผ่านภารกิจเดิมหลังเชื่อมระบบ
+
+- เชื่อมตัวเลือกซื้อของและเรียนคำเข้ากับภารกิจเดิมแล้ว ปิด ASR ในฉากและยกเลิกการเริ่มโมเดลจากตัวควบคุมฉาก เปิดคลังและเปลี่ยนภาษาด้วย K
+- ไฟล์หลัก VillageLanguage.cs, VillageLanguage.json, ShopDemoController.Language.cs และ ShopDemoController.cs เหลือตรวจคอมไพล์และทดลองใน Unity
+
+- เสร็จแล้ว: โหนดบทสนทนาและตัวเลือกจาก JSON, OpenConversation สำหรับ NPC เพิ่มเติม, คลังคำศัพท์ถาวรแยกตามภาษา, สลับภาษาอีสาน/เหนือ/ใต้/ไทยกลาง, การรับ-ซื้อ-ส่งภารกิจ และการปิด ASR ใน 3 ฉาก
+- ตรวจผ่าน: คอมไพล์ Assembly-CSharp และ Assembly-CSharp-Editor ด้วย Roslyn ของ Unity และตรวจ JSON ว่า ID ไม่ซ้ำ ทางเชื่อมและคำปลดล็อกมีปลายทาง
+- วิธีทดสอบ: เปิด BanBuaVillageAssets แล้วใช้เมนู เมืองนี้ต้องเว้า > Validate Main Scene in Play Mode หรือกด Play รับภารกิจ คุยกับพี่บัว และกด K ตรวจคลังและสลับภาษา
+- เหลือยืนยัน Play Mode และ UI จริง: การเรียก Unity batch ปิดตัวก่อนเข้าฉากด้วย exit code 1 โดย log ไม่แจ้งสาเหตุ คำศัพท์แต่ละภาษาถิ่นเป็นชุดเริ่มต้นสำหรับเพิ่มเนื้อหาต่อ
+
+## มื้อแรกในเมืองใหม่ ตามสตอรีบอร์ด
+- ใช้ภาคผนวก ก ของเค้าโครงพร้อมสตอรีบอร์ด เชื่อมเจ็ดเหตุการณ์ใน BanBuaVillageAssets
+- FirstMeal.json เก็บบทพูดและตัวเลือก ShopDemoController.FirstMeal.cs เชื่อม NPC แผนที่ สถานะ เงิน วัตถุดิบ อาหาร ประตู และการบันทึกจุดคืบหน้า
+- เหลือคอมไพล์และเดินทดสอบใน Play Mode ผ่าน Unity MCP
+
+- เพิ่มการตรวจ 7 ตอนใน MarketPlayValidation.cs ผ่านเมนู เมืองนี้ต้องเว้า > Validate Main Scene in Play Mode ตรวจคำใบ้ การยกเลิกก่อนซื้อ การหักเงิน การส่งของ และการปลดล็อกประตูพร้อมคืนค่าบันทึกของผู้เล่นหลังเทสต์
+- README.md อัปเดตเส้นเรื่อง ปุ่มควบคุม และตำแหน่งไฟล์แก้บทพูด
+
+- ตรวจผ่านใน Unity 6000.6.0f1 ผ่าน MCP และเมนู Play Mode: FIRST_MEAL_VALIDATION_PASSED ใน Logs/Editor.log ครบเจ็ดเหตุการณ์ รวมตัวเลือกผิด คำใบ้ ยกเลิกก่อนซื้อ ซื้อจริง ส่งวัตถุดิบ จ่ายค่าอาหาร คลังคำศัพท์ และบันทึกเปิดประตู
+- ตรวจคอมไพล์ runtime/editor และการอ้างอิงโหนดกับคำศัพท์ผ่าน ชุดตรวจย้ายตัวละครไปแต่ละจุดและเรียกปุ่มจริง ยังไม่ได้เดินด้วยมือหรือทดสอบภาพทุกจุด
+
+## ฉากและการนำเสนอบทแรก
+- Unity MCP จัดและบันทึก Storyboard Locations ใน BanBuaVillageAssets.unity มีชานบ้าน ทางแยกลุงมี ร้านป้าแสง และสะพานท่าน้ำ
+- เพิ่มหน้าเริ่ม/เล่นต่อ หน้าจบบทเมื่อเดินถึงท่าน้ำ แสงช่วงเย็นและกลับเป็นกลางวัน อาหารบนเคาน์เตอร์ และรถเข็นพี่บัวใน ShopDemoController.ChapterPresentation.cs
+- เพิ่มขั้นทดสอบหน้าเริ่มและการเดินถึงจุดจบใน MarketPlayValidation.cs กำลังตรวจคอมไพล์และ Play Mode
+
+- แก้การเริ่มบทใหม่ให้กลับจุดเริ่มต้น และเพิ่มชุดทดสอบการชนประตูที่ปิดกับการเดินขึ้นสะพานหลังปลดล็อก
+
+- ยืนยันแล้ว: Storyboard Locations ถูกบันทึกในฉากจริงผ่าน MCP และสคริปต์ Runtime/Editor คอมไพล์ผ่านหลังแก้ไฟล์ที่การบันทึกไม่ครบ
+- วิธีตรวจฉบับนี้: เปิด BanBuaVillageAssets ใน Edit Mode แล้วเรียก เมืองนี้ต้องเว้า > Validate Main Scene in Play Mode เพื่อทดสอบหน้าเริ่ม เส้นเรื่อง ประตูก่อน/หลังปลดล็อก และหน้าจบบท
+- สถานะขณะบันทึก: ฉบับก่อนหน้าผ่าน Play Mode ครบเจ็ดเหตุการณ์ ฉบับปรับฉากและหน้าจบยังรอทดสอบเพราะหน้าต่าง Unity ถูกย่อและ MCP ไม่พบ Editor หลังบันทึกฉาก

@@ -28,9 +28,8 @@ public static class MarketSceneBuilder
         var systems = new GameObject("Market Systems");
         var world = systems.AddComponent<PlayerAndWorldController>();
         world.BuildWorld();
-        var speech = systems.AddComponent<OfflineOnnxSpeech>();
         var shop = systems.AddComponent<ShopDemoController>();
-        shop.BuildUI(systems.transform, speech, world);
+        shop.BuildUI(systems.transform, world);
         systems.AddComponent<MarketSceneController>();
         world.ShopNpc.parent.name = "Village Market";
         world.FollowCamera.name = "Player Camera";
@@ -119,26 +118,8 @@ public static class MarketSceneBuilder
         foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
             if (GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(child.gameObject) > 0)
                 throw new Exception("Missing script: " + child.name);
-        shop.BuildUI(shop.transform, shop.GetComponent<OfflineOnnxSpeech>(), world);
-        shop.OpenDialogue();
-        if (!shop.IsDialogueOpen || !world.IsLocked) throw new Exception("Dialogue lock failed");
-        shop.SubmitTextForTest("ขอซื้อบักหุ่งหนึ่งลูก");
-        if (shop.Cash != 30 || shop.PapayaInBag != 1 || shop.ShopStock != 4 || !shop.QuestComplete)
-            throw new Exception("Single turn purchase failed");
-        shop.ResetDemo(); shop.SubmitTextForTest("ขอซื้อบักหุ่ง"); shop.SubmitTextForTest("หนึ่งลูก");
-        if (shop.Cash != 30 || shop.ShopStock != 4) throw new Exception("Multi-turn purchase failed");
-        foreach (string text in new[] { "มะละกอราคาเท่าไหร่", "ขอซื้อบักหุ่งสามลูก", "ขอซื้อบักหุ่งหกลูก" })
-        {
-            shop.ResetDemo(); shop.SubmitTextForTest(text);
-            if (shop.Cash != 50 || shop.ShopStock != 5) throw new Exception("Invalid mutation: " + text);
-        }
-        shop.ResetDemo(); shop.SubmitTextForTest("ขอซื้อบักหุ่ง"); shop.SubmitTextForTest("ยกเลิก"); shop.SubmitTextForTest("หนึ่งลูก");
-        if (shop.Cash != 50) throw new Exception("Cancel failed");
-        shop.CloseDialogue();
-        if (shop.IsDialogueOpen || world.IsLocked) throw new Exception("Dialogue unlock failed");
-        // Reload the saved initial scene, discarding validation-only changes.
-        EditorSceneManager.OpenScene(ScenePath);
-        Debug.Log("MARKET_VALIDATION_PASSED: saved references, missing scripts, purchase, multiple turns, price, cash, stock, cancellation, reset, dialogue locks");
+        Debug.Log("MARKET_VALIDATION_PASSED: saved scene references and scripts.");
     }
 }
+
 

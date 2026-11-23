@@ -33,9 +33,12 @@ public sealed class PlayerAndWorldController : MonoBehaviour
     private float cameraYaw;
     private float cameraPitch = 15f;
     private bool inputLocked;
+    private Transform questGiver;
 
     /// <summary>Raised when E is pressed within interactionRadius of the shop NPC.</summary>
+    public Func<bool> InteractionOverride { get; set; }
     public event Action InteractionRequested;
+    public event Action QuestInteractionRequested;
 
     /// <summary>UnityEvent equivalent for Inspector-based scene wiring.</summary>
     public UnityEvent OnInteract => onInteract;
@@ -45,6 +48,11 @@ public sealed class PlayerAndWorldController : MonoBehaviour
     public Camera FollowCamera => followCamera;
     public bool IsLocked => inputLocked;
 
+    public bool IsNearQuestGiver => player != null && questGiver != null &&
+        (questGiver.position - player.position).sqrMagnitude <= interactionRadius * interactionRadius;
+    public bool IsNearestQuestGiver => IsNearQuestGiver && (!IsNearShop ||
+        (questGiver.position - player.position).sqrMagnitude < (shopNpc.position - player.position).sqrMagnitude);
+
     public bool IsNearShop => player != null && shopNpc != null &&
         (shopNpc.position - player.position).sqrMagnitude <= interactionRadius * interactionRadius;
 
@@ -52,6 +60,8 @@ public sealed class PlayerAndWorldController : MonoBehaviour
     {
         if (buildOnStart)
             BuildWorld();
+        var giver = GameObject.Find("Quest Giver");
+        if (giver != null) questGiver = giver.transform;
         SetLocked(false);
         UpdateCamera();
     }
@@ -151,10 +161,11 @@ public sealed class PlayerAndWorldController : MonoBehaviour
         if (characterController != null && characterController.enabled)
             characterController.SimpleMove(worldMove * moveSpeed);
 
-        if (ReadInteractPressed() && IsNearShop)
+        if (ReadInteractPressed())
         {
-            InteractionRequested?.Invoke();
-            onInteract.Invoke();
+            if (InteractionOverride?.Invoke() == true) return;
+            if (IsNearestQuestGiver) QuestInteractionRequested?.Invoke();
+            else if (IsNearShop) { InteractionRequested?.Invoke(); onInteract.Invoke(); }
         }
     }
 

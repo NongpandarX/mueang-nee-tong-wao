@@ -82,7 +82,9 @@ public sealed class ShopConversationInterpreter
             case ShopPurchaseResult.Success:
                 return "ซื้อบักหุ่ง " + quantity + " ลูกเรียบร้อยจ้ะ จ่าย " +
                     (quantity * PapayaShopState.PapayaPrice) + " บาท" +
-                    (shop.QuestComplete ? " ภารกิจสำเร็จแล้ว!" : "");
+                    (shop.ReadyToTurnIn ? " นำไปส่งให้ผู้มอบภารกิจได้เลย" : "");
+            case ShopPurchaseResult.QuestNotAccepted:
+                return "ไปรับภารกิจกับผู้มอบภารกิจก่อนนะจ๊ะ";
             case ShopPurchaseResult.NotEnoughMoney:
                 return "เงินไม่พอจ้ะ มี " + shop.Cash + " บาท ซื้อได้ไม่เกิน " +
                     (shop.Cash / PapayaShopState.PapayaPrice) + " ลูก";

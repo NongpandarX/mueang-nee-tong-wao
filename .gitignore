@@ -1,8 +1,23 @@
-# Unity-generated cache and artifacts
-/Library/
+# Unity-generated cache and local artifacts
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/.vs/
+/.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
 
-# Large ONNX model weights are kept outside Git; retain configs, tokenizers and Unity .meta files.
-/Assets/StreamingAssets/Models/**/*.onnx
-/Assets/StreamingAssets/Models/**/*.onnx.data
-/Assets/StreamingAssets/MySpeechModel/**/*.onnx
-/Assets/StreamingAssets/MySpeechModel/**/*.onnx.data
+# Local secrets
+.env
+.env.*
+!.env.example

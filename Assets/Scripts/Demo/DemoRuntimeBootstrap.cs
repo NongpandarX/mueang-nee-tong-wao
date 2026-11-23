@@ -8,7 +8,6 @@ public sealed class DemoRuntimeBootstrap : MonoBehaviour
 {
     private PlayerAndWorldController world;
     private ShopDemoController shop;
-    private OfflineOnnxSpeech speech;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void CreateForLoadedScene()
@@ -30,10 +29,8 @@ public sealed class DemoRuntimeBootstrap : MonoBehaviour
         world = gameObject.AddComponent<PlayerAndWorldController>();
         world.BuildWorld();
 
-        speech = gameObject.AddComponent<OfflineOnnxSpeech>();
         shop = gameObject.AddComponent<ShopDemoController>();
-        shop.BuildUI(transform, speech, world);
-        speech.Configure(shop.RecognizedTranscriptText, shop.SpeechStatusText);
+        shop.BuildUI(transform, world);
 
         EnsureEventSystem();
     }
