@@ -1,19 +1,19 @@
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 [InitializeOnLoad]
 public static class RuralMapVerify
 {
     private const string RequestFile = "Library/RuralMapVerify.request";
+    private static double nextCheck;
 
     static RuralMapVerify()
     {
         EditorApplication.update += PollRequest;
     }
-
-    private static double nextCheck;
 
     private static void PollRequest()
     {
@@ -39,11 +39,13 @@ public static class RuralMapVerify
     [MenuItem("เมืองนี้ต้องเว้า/Capture Rural Village Views")]
     public static void CaptureViews()
     {
-        Capture("Logs/RuralOverview.png", new Vector3(-2f, 18f, -18f), new Vector3(0f, 1.5f, 8f));
-        Capture("Logs/RuralMarket.png", new Vector3(-10f, 5.5f, -5f), new Vector3(3f, 1.5f, 9f));
-        Capture("Logs/RuralRiverside.png", new Vector3(-8f, 6.5f, 20f), new Vector3(0f, 1.0f, 34f));
-        Capture("Logs/RuralBuaCloseUp.png", new Vector3(-1.2f, 2.2f, -2.5f), new Vector3(0.2f, 1.2f, 2.5f));
-        Debug.Log("RURAL_VIEWS_CAPTURED: Logs/RuralOverview.png, Logs/RuralMarket.png, Logs/RuralRiverside.png, Logs/RuralBuaCloseUp.png");
+        Capture("Logs/RuralOverview.png", new Vector3(-2f, 20f, -22f), new Vector3(0f, 2.0f, 14f));
+        Capture("Logs/RuralArrivalVista.png", new Vector3(-0.8f, 2.2f, -7.2f), new Vector3(0f, 1.8f, 12f));
+        Capture("Logs/RuralMarket.png", new Vector3(-10f, 5.2f, -5.5f), new Vector3(3f, 1.8f, 10f));
+        Capture("Logs/RuralRiverside.png", new Vector3(-12f, 6.2f, 20f), new Vector3(-2f, 0.5f, 44f));
+        Capture("Logs/RuralBuaCloseUp.png", new Vector3(-1.0f, 2.1f, -2.5f), new Vector3(0.1f, 1.25f, 2.5f));
+        Capture("Logs/RuralPaddyVista.png", new Vector3(-23f, 6.5f, -24f), new Vector3(-35f, 0.8f, -3f));
+        Debug.Log("RURAL_VIEWS_CAPTURED: 6 Master Edition Pure Nature 2 screenshots saved in Logs/.");
     }
 
     private static void Capture(string path, Vector3 pos, Vector3 lookAt)
@@ -53,7 +55,10 @@ public static class RuralMapVerify
         cam.transform.position = pos;
         cam.transform.LookAt(lookAt);
         cam.fieldOfView = 55f;
-        cam.farClipPlane = 150f;
+        cam.farClipPlane = 300f;
+
+        var uac = camObj.AddComponent<UniversalAdditionalCameraData>();
+        uac.renderPostProcessing = true;
 
         var rt = new RenderTexture(1280, 720, 24);
         cam.targetTexture = rt;
@@ -73,4 +78,3 @@ public static class RuralMapVerify
         Object.DestroyImmediate(camObj);
     }
 }
-// verify
