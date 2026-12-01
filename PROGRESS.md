@@ -214,3 +214,19 @@ Updated: 2026-10-16 (Asia/Bangkok)
 - ยืนยันแล้ว: Storyboard Locations ถูกบันทึกในฉากจริงผ่าน MCP และสคริปต์ Runtime/Editor คอมไพล์ผ่านหลังแก้ไฟล์ที่การบันทึกไม่ครบ
 - วิธีตรวจฉบับนี้: เปิด BanBuaVillageAssets ใน Edit Mode แล้วเรียก เมืองนี้ต้องเว้า > Validate Main Scene in Play Mode เพื่อทดสอบหน้าเริ่ม เส้นเรื่อง ประตูก่อน/หลังปลดล็อก และหน้าจบบท
 - สถานะขณะบันทึก: ฉบับก่อนหน้าผ่าน Play Mode ครบเจ็ดเหตุการณ์ ฉบับปรับฉากและหน้าจบยังรอทดสอบเพราะหน้าต่าง Unity ถูกย่อและ MCP ไม่พบ Editor หลังบันทึกฉาก
+
+
+## 2026-12-02 — Pure Nature 2: Asian Valley Master Edition & Partner Handoff (Branch: `thananchai`)
+- เปลี่ยนฉากหลัก `Assets/Scenes/BanBuaVillageAssets.unity` มาใช้ **Pure Nature 2: Asian Valley 100%** ผ่าน `Assets/Editor/ThaiRuralVillageBuilder.cs` (เมนู `เมืองนี้ต้องเว้า > Build Thai Rural Village Map`) และจัด Hierarchy เป็น 9 โซนแบบ Modular (`00_Atmosphere_And_Lighting` ถึง `08_Chapter2_Expansion_Anchors`)
+- ปั้น Unity Terrain จริงขนาด `220×220m` ที่ `Assets/Art/ThaiValleyTerrain.asset` (6 `TerrainLayer`: Grass, Dirt, GrassDirt, Gravel, Mud, Grass_darker) พื้นหมู่บ้านเรียบ `y = 0.00m` พร้อมร่องแม่น้ำ `BK/Water` (`WaterValley.mat`), แอ่งนาข้าวขั้นบันได (`WaterRicefield.mat` + ต้นข้าวหนาแน่น), กอบัว (`Lotus`), แพไม้ไผ่ (`Bamboo_raft`), ภูเขาหินปูน `AsianHill` ฝังฐานลึกและป่าฝั่งตรงข้าม
+- เปิดใช้ระบบบรรยากาศของ Pure Nature 2 ครบชุด: `BK_EnvironmentManager` (ลม + เมฆ 3 มิติ โดยปิด `overrideSunColor` เพื่อไม่ชนกับแสงเย็นฉากที่ 6), `Sky_AsianValley`, `Valley_PostProcess.asset` (ACES HDR + Bloom + Vignette) และ SMAA บน `Player Camera`
+- สร้างสถาปัตยกรรมและตลาดพื้นถิ่นไทย-อีสาน Master Edition (`PURE_NATURE_MASTER_EDITION_SAVED` บันทึกลง `BanBuaVillageAssets.unity` แล้ว):
+  - ซุ้มประตูไม้ `"ตลาดเก่าบ้านบัว"` และ `"ตลาดริมน้ำบ้านบัว"`, ศาลาริมน้ำ, เถียงนาอีสาน 2 หลังพร้อมสะพานไม้ไผ่
+  - เรือนไม้ใต้ถุนสูง (ตอม่อปูน, แคร่ไม้ไผ่ใต้ถุน, หน้าต่างบานเกล็ดเปิดค้ำ, ราวบันได, ปั้นลมจั่ว)
+  - เรือนแถวร้านชำยายคำแบบเชียงคาน (ประตูไม้บานเฟี้ยม, กันสาดสังกะสี, ขนมปี๊บ, โหลลูกอม)
+  - ร้านผักพี่บัวและร้านป้าแสงวาง Prop แนบเคาน์เตอร์ทุกชิ้น (มะละกอ 5 ลูก, ตาชั่ง, ผัก 3 มิติ `Cabbage`/`Pakchoi`/`Radish`, ครกสาก, ป้าย 2 บรรทัด)
+  - เรือหางยาวพร้อมผ้าผูกหัวเรือสามสี + รถกระบะมีไฟหน้า/กันชน/ลังของ
+- เขียนเอกสารแผนผังฉากและคู่มือส่งต่อคู่โปรเจกต์ที่ `MAP_DESIGN_AND_HANDOFF.md` พร้อมหมุด 5 จุดใน `08_Chapter2_Expansion_Anchors` และเพิ่มสคริปต์จับภาพตรวจ 6 มุม `Assets/Editor/RuralMapVerify.cs`
+- สถานะ Git & สิ่งที่เหลือเมื่อกลับมาทำต่อ:
+  - ผูกโฟลเดอร์เข้ากับ `https://github.com/NongpandarX/mueang-nee-tong-wao.git` บนกิ่ง `thananchai` + เปิด Git LFS และ Commit งานล่าสุดไว้ครบแล้ว
+  - ขั้นตอนถัดไปเมื่อกลับมาทำต่อ: (1) กด `Push origin` ใน GitHub Desktop เพื่อส่งกิ่ง `thananchai` ขึ้น GitHub, (2) กด `เมืองนี้ต้องเว้า > Validate Main Scene in Play Mode` / `Capture Rural Village Views` ตรวจฉบับ Master Edition หลังบิลด์ล่าสุด, และ (3) พัฒนาเควสต์/NPC บทที่ 2 ตามหมุดใน `08_Chapter2_Expansion_Anchors`
