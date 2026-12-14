@@ -184,6 +184,10 @@ public static class HouseInteriorVerify
         Capture("Logs/House_06_ThaiShrineAndKhit.png", new Vector3(-2.6f, 1.75f, -3.3f), new Vector3(-6.2f, 1.65f, 0.1f));
         Capture("Logs/House_07_VerandaGarden.png", new Vector3(-4.8f, 1.75f, -5.2f), new Vector3(3.5f, 0.95f, -7.2f));
 
+        // Exterior front & back roof verification shots so roof gables & tiles are visually audited too!
+        Capture("Logs/House_09_ExteriorFront.png", new Vector3(-2.5f, 6.2f, -18.5f), new Vector3(0f, 2.2f, -2.5f));
+        Capture("Logs/House_10_ExteriorBack.png", new Vector3(13.0f, 6.4f, 12.8f), new Vector3(0f, 2.4f, 0.5f));
+
         // Switch to Scene 6 Evening Dinner mood and capture the cozy lantern-lit Somtam feast!
         if (life != null) life.ApplyMoodImmediate(true);
         Capture("Logs/House_08_EveningDinnerMood.png", new Vector3(0.9f, 1.80f, -3.85f), new Vector3(4.3f, 0.95f, -1.6f));

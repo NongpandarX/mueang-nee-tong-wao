@@ -102,7 +102,7 @@ public static class PaKhamHouseInteriorBuilder
             throw new IOException("Failed to save " + ScenePath);
 
         RegisterInBuildSettings(ScenePath);
-        Debug.Log("PAKHAM_HOUSE_INTERIOR_SAVED_FINAL: 100% spotless Thai home (all chairs inward, fitted desk books, glowing bedside lantern, grounded characters, clean 360° garden).");
+        Debug.Log("PAKHAM_HOUSE_INTERIOR_SAVED_ROOFFIX: 100% spotless Thai home with true triangular gable roof, Thai clay tiles, bargeboards, open stair framing, and verified interiors.");
     }
 
     // -------------------------------------------------------------------------
@@ -164,15 +164,18 @@ public static class PaKhamHouseInteriorBuilder
         Box(zone, "Veranda Boundary W", new Vector3(-7.15f, 0.9f, -6.10f), new Vector3(0.25f, 1.8f, 3.1f), p.DarkTeak, true, visible: false);
         Box(zone, "Veranda Boundary E", new Vector3(7.15f, 0.9f, -6.10f), new Vector3(0.25f, 1.8f, 3.1f), p.DarkTeak, true, visible: false);
 
-        // House wooden stilts under floor & veranda down to garden ground y = -1.15
-        foreach (float sx in new[] { -6.8f, -3.4f, 0f, 3.4f, 6.8f })
+        // House wooden stilts under floor & veranda down to garden ground y = -1.15 (open center for front stairs!)
+        foreach (float sx in new[] { -6.8f, -3.6f, -1.35f, 1.35f, 3.6f, 6.8f })
         foreach (float sz in new[] { -7.3f, -4.5f, 0.5f, 4.9f })
-            Box(zone, "House Stilt", new Vector3(sx, -0.64f, sz), new Vector3(0.26f, 1.05f, 0.26f), p.DarkTeak, false);
+            Box(zone, "House Stilt", new Vector3(sx, -0.64f, sz), new Vector3(0.24f, 1.05f, 0.24f), p.DarkTeak, false);
 
-        // Structural teak columns inside house
+        // Structural teak columns inside house (skip center-south x=-0.2, z=-4.55 so front double doorway is 100% clear!)
         foreach (float x in new[] { -7.0f, -0.2f, 7.0f })
         foreach (float z in new[] { -4.55f, 0.55f, 5.05f })
+        {
+            if (Mathf.Abs(x + 0.2f) < 0.05f && Mathf.Abs(z + 4.55f) < 0.05f) continue;
             Box(zone, "Teak Column", new Vector3(x, 1.80f, z), new Vector3(0.26f, 3.60f, 0.26f), p.DarkTeak, true);
+        }
 
         // SOUTH FRONT WALL (z = -4.55) — Two-tone Thai Heritage (wainscot timber + bright cream plaster upper!)
         TwoToneWallZ(zone, "South Wall L", -7.1f, -3.9f, -4.55f, 0f, 3.55f, p.PlankWall, p.CreamPlaster, p.DarkTeak);
@@ -236,23 +239,71 @@ public static class PaKhamHouseInteriorBuilder
         Box(zone, "Baseboard W", new Vector3(-6.97f, 0.06f, 0.25f), new Vector3(0.06f, 0.12f, 9.6f), p.DarkTeak, false);
         Box(zone, "Baseboard E", new Vector3(6.97f, 0.06f, 0.25f), new Vector3(0.06f, 0.12f, 9.6f), p.DarkTeak, false);
 
-        // VAULTED EXPOSED-RAFTER THAI TEAK ROOF (ceiling height 3.55m at walls -> 4.88m at ridge!)
+        // VAULTED EXPOSED-RAFTER THAI TEAK & CLAY-TILE ROOF (exact 11° slope, TRUE triangular gable meshes -> ZERO poke-through!)
         var roof = Group(zone, "Vaulted Teak Roof");
-        Box(roof, "Roof Slope W", new Vector3(-3.75f, 4.24f, -1.1f), new Vector3(7.9f, 0.16f, 13.4f), p.PlankWall, true, Quaternion.Euler(0f, 0f, 11f));
-        Box(roof, "Roof Slope E", new Vector3(3.75f, 4.24f, -1.1f), new Vector3(7.9f, 0.16f, 13.4f), p.PlankWall, true, Quaternion.Euler(0f, 0f, -11f));
-        Box(roof, "Roof Ridge Beam", new Vector3(0f, 4.86f, -1.1f), new Vector3(0.24f, 0.28f, 13.5f), p.DarkTeak, false);
+        const float slopeDeg = 11f;
+        float slopeRad = slopeDeg * Mathf.Deg2Rad;
+        float tanS = Mathf.Tan(slopeRad);
+        float sinS = Mathf.Sin(slopeRad);
+        float cosS = Mathf.Cos(slopeRad);
+        const float ridgeUnderY = 4.90f; // Interior ceiling underside at x = 0 (at x=±7.1 -> y=3.52)
+        const float roofMidZ = -1.15f;
+        const float halfSpan = 7.95f;    // Generous 0.85m eaves overhang past x = ±7.1 walls
+        float midX = halfSpan * 0.5f;
+        float underMidY = ridgeUnderY - midX * tanS;
+
+        // Interior teak ceiling decking (thickness 0.12m, centered +0.06m along outward slope normal)
+        float deckOff = 0.06f;
+        float deckLen = (halfSpan / cosS) + 0.12f;
+        Box(roof, "Roof Decking W", new Vector3(-(midX + deckOff * sinS), underMidY + deckOff * cosS, roofMidZ),
+            new Vector3(deckLen, 0.12f, 13.45f), p.PlankWall, true, Quaternion.Euler(0f, 0f, slopeDeg));
+        Box(roof, "Roof Decking E", new Vector3(+(midX + deckOff * sinS), underMidY + deckOff * cosS, roofMidZ),
+            new Vector3(deckLen, 0.12f, 13.45f), p.PlankWall, true, Quaternion.Euler(0f, 0f, -slopeDeg));
+
+        // Exterior Thai terracotta clay-tile roof shell sitting cleanly ON TOP of ceiling decking (+0.17m along normal)
+        float tileOff = 0.17f;
+        float tileLen = (halfSpan / cosS) + 0.28f;
+        Box(roof, "Clay Roof W", new Vector3(-(midX + tileOff * sinS), underMidY + tileOff * cosS, roofMidZ),
+            new Vector3(tileLen, 0.10f, 13.75f), p.ClayRoof, false, Quaternion.Euler(0f, 0f, slopeDeg));
+        Box(roof, "Clay Roof E", new Vector3(+(midX + tileOff * sinS), underMidY + tileOff * cosS, roofMidZ),
+            new Vector3(tileLen, 0.10f, 13.75f), p.ClayRoof, false, Quaternion.Euler(0f, 0f, -slopeDeg));
+
+        // Thai Ridge Cap (ครอบสันหลังคา) sealing top seam & Interior Ridge Beam underneath
+        Box(roof, "Roof Ridge Cap", new Vector3(0f, ridgeUnderY + 0.24f, roofMidZ), new Vector3(0.42f, 0.14f, 13.85f), p.DarkTeak, false);
+        Box(roof, "Roof Ridge Beam", new Vector3(0f, ridgeUnderY - 0.14f, roofMidZ), new Vector3(0.22f, 0.24f, 13.25f), p.DarkTeak, false);
+
+        // Front & back Thai bargeboard fascia trim (ปั้นลม) along eaves
+        foreach (float fz in new[] { -7.98f, 5.68f })
+        {
+            Box(roof, "Fascia W", new Vector3(-(midX + tileOff * sinS), underMidY + tileOff * cosS - 0.02f, fz),
+                new Vector3(tileLen + 0.08f, 0.20f, 0.08f), p.DarkTeak, false, Quaternion.Euler(0f, 0f, slopeDeg));
+            Box(roof, "Fascia E", new Vector3(+(midX + tileOff * sinS), underMidY + tileOff * cosS - 0.02f, fz),
+                new Vector3(tileLen + 0.08f, 0.20f, 0.08f), p.DarkTeak, false, Quaternion.Euler(0f, 0f, -slopeDeg));
+        }
+
+        // Exposed horizontal tie-beams, king posts & rafters strictly INSIDE ceiling underside!
         foreach (float bz in new[] { -7.35f, -4.45f, -2.0f, 0.55f, 2.85f, 4.95f })
         {
-            Box(roof, "Tie Beam", new Vector3(0f, 3.56f, bz), new Vector3(14.1f, 0.20f, 0.18f), p.DarkTeak, false);
-            Box(roof, "King Post", new Vector3(0f, 4.20f, bz), new Vector3(0.18f, 1.25f, 0.18f), p.DarkTeak, false);
-            Box(roof, "Rafter W", new Vector3(-3.6f, 4.16f, bz), new Vector3(7.4f, 0.16f, 0.14f), p.DarkTeak, false, Quaternion.Euler(0f, 0f, 11f));
-            Box(roof, "Rafter E", new Vector3(3.6f, 4.16f, bz), new Vector3(7.4f, 0.16f, 0.14f), p.DarkTeak, false, Quaternion.Euler(0f, 0f, -11f));
+            Box(roof, "Tie Beam", new Vector3(0f, 3.55f, bz), new Vector3(14.1f, 0.18f, 0.18f), p.DarkTeak, false);
+            Box(roof, "King Post", new Vector3(0f, 4.16f, bz), new Vector3(0.18f, 1.18f, 0.18f), p.DarkTeak, false);
+            Box(roof, "Rafter W", new Vector3(-3.55f, 4.08f, bz), new Vector3(7.10f, 0.14f, 0.14f), p.DarkTeak, false, Quaternion.Euler(0f, 0f, slopeDeg));
+            Box(roof, "Rafter E", new Vector3(+3.55f, 4.08f, bz), new Vector3(7.10f, 0.14f, 0.14f), p.DarkTeak, false, Quaternion.Euler(0f, 0f, -slopeDeg));
         }
-        // Closed gable end walls above y = 3.55 so ZERO sky leaks!
-        Box(roof, "Gable Wall N", new Vector3(0f, 4.22f, 5.05f), new Vector3(14.2f, 1.38f, 0.20f), p.CreamPlaster, false);
-        Box(roof, "Gable Wall S", new Vector3(0f, 4.22f, -4.55f), new Vector3(14.2f, 1.38f, 0.20f), p.CreamPlaster, false);
+
+        // TRUE TRIANGULAR GABLE WALL MESHES at North (z=5.05) & South (z=-4.55) -> ZERO protrusion through roof!
+        Mesh gableMesh = CreateOrLoadGableTriangleMesh(7.10f, 1.36f, 0.20f);
+        PlaceGableTriangle(roof, "Gable Wall N", new Vector3(0f, 3.52f, 5.05f), gableMesh, p.CreamPlaster);
+        PlaceGableTriangle(roof, "Gable Wall S", new Vector3(0f, 3.52f, -4.55f), gableMesh, p.CreamPlaster);
+
+        // Decorative wooden ventilation slats under South gable trimmed strictly to the triangular roof slope!
         for (int s = -6; s <= 6; s++)
-            Box(roof, "Gable Slat", new Vector3(s * 0.45f, 4.05f, -4.43f), new Vector3(0.06f, 0.72f, 0.06f), p.DarkTeak, false);
+        {
+            float sx = s * 0.45f;
+            float maxY = ridgeUnderY - 0.10f - Mathf.Abs(sx) * tanS;
+            float slatH = maxY - 3.62f;
+            if (slatH > 0.16f)
+                Box(roof, "Gable Slat", new Vector3(sx, 3.62f + slatH * 0.5f, -4.43f), new Vector3(0.06f, slatH, 0.06f), p.DarkTeak, false);
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -694,8 +745,8 @@ public static class PaKhamHouseInteriorBuilder
     // -------------------------------------------------------------------------
     private static void BuildVerandaAndOutsideGarden(Transform zone, Palette p)
     {
-        // Veranda roof columns & classic Thai wooden balustrade
-        foreach (float x in new[] { -7.0f, -3.5f, 0f, 3.5f, 7.0f })
+        // Veranda roof columns framing the front porch stairs cleanly (no post blocking center opening!)
+        foreach (float x in new[] { -7.0f, -3.8f, -1.35f, 1.35f, 3.8f, 7.0f })
             Box(zone, "Veranda Post", new Vector3(x, 1.75f, -7.42f), new Vector3(0.22f, 3.55f, 0.22f), p.DarkTeak, false);
 
         Box(zone, "Veranda Rail Top W", new Vector3(-4.1f, 0.92f, -7.42f), new Vector3(5.8f, 0.09f, 0.12f), p.DarkTeak, false);
@@ -1549,6 +1600,74 @@ public static class PaKhamHouseInteriorBuilder
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
         return go.transform;
+    }
+
+    private static GameObject PlaceGableTriangle(Transform parent, string name, Vector3 basePos, Mesh mesh, Material mat)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = basePos;
+        var mf = go.AddComponent<MeshFilter>();
+        mf.sharedMesh = mesh;
+        var mr = go.AddComponent<MeshRenderer>();
+        mr.sharedMaterial = mat;
+        return go;
+    }
+
+    private static Mesh CreateOrLoadGableTriangleMesh(float halfWidth, float height, float thickness)
+    {
+        string assetPath = ThaiProps + "HouseGableTriangle.asset";
+        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(assetPath);
+        if (mesh == null)
+        {
+            mesh = new Mesh { name = "HouseGableTriangle" };
+            AssetDatabase.CreateAsset(mesh, assetPath);
+        }
+
+        float hz = thickness * 0.5f;
+        // 3 vertices of triangle: L=(-halfWidth, 0), R=(+halfWidth, 0), T=(0, height)
+        Vector3 fL = new Vector3(-halfWidth, 0f, -hz), fR = new Vector3(halfWidth, 0f, -hz), fT = new Vector3(0f, height, -hz);
+        Vector3 bL = new Vector3(-halfWidth, 0f, +hz), bR = new Vector3(halfWidth, 0f, +hz), bT = new Vector3(0f, height, +hz);
+
+        // Separate faces for crisp flat-shaded normals & clean world-scaled UVs
+        var verts = new Vector3[]
+        {
+            // Front face (-Z)
+            fL, fT, fR,
+            // Back face (+Z)
+            bR, bT, bL,
+            // Left slope face
+            bL, bT, fT, fL,
+            // Right slope face
+            fR, fT, bT, bR,
+            // Bottom face (-Y)
+            fL, fR, bR, bL
+        };
+        var uvs = new Vector2[]
+        {
+            new Vector2(0f, 0f), new Vector2(0.5f, 1f), new Vector2(1f, 0f),
+            new Vector2(0f, 0f), new Vector2(0.5f, 1f), new Vector2(1f, 0f),
+            new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f),
+            new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f),
+            new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f),
+        };
+        var tris = new int[]
+        {
+            0, 1, 2,
+            3, 4, 5,
+            6, 7, 8, 6, 8, 9,
+            10, 11, 12, 10, 12, 13,
+            14, 15, 16, 14, 16, 17
+        };
+
+        mesh.Clear();
+        mesh.vertices = verts;
+        mesh.uv = uvs;
+        mesh.triangles = tris;
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        EditorUtility.SetDirty(mesh);
+        return mesh;
     }
 
     private static GameObject Box(Transform parent, string name, Vector3 localPos, Vector3 scale, Material mat,
