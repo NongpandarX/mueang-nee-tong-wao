@@ -558,6 +558,27 @@ public static class ThaiRuralVillageBuilder
         PlaceAsian(zone, "Trees/Bamboo2.prefab", "Home Bamboo Grove", new Vector3(-13.8f, 0f, -11.5f), 30f, 0.95f, false, terrain);
         PlaceAsian(zone, "Trees/Osmanthus1.prefab", "Home Shade Tree", new Vector3(-15.5f, 0f, -7.5f), 15f, 0.85f, false, terrain);
         AddCylinderCollider(zone, "Home Tree Col", new Vector3(-15.5f, 1f, -7.5f), 0.5f, 2.2f);
+
+        // Seamless non-intrusive [F] entrance portal at Pa Kham's veranda stairs -> PaKhamHouseInterior.unity
+        var doorPortalGo = new GameObject("Pa Kham House Entrance Portal");
+        doorPortalGo.transform.SetParent(zone, false);
+        doorPortalGo.transform.position = new Vector3(-8.5f, 1.0f, -4.8f);
+        var portal = doorPortalGo.AddComponent<VillageHouseDoorPortal>();
+        portal.interiorSceneName = "PaKhamHouseInterior";
+        portal.interactRadius = 3.2f;
+
+        var promptGo = new GameObject("Enter House Prompt");
+        promptGo.transform.SetParent(doorPortalGo.transform, false);
+        promptGo.transform.localPosition = new Vector3(0f, 1.35f, 0f);
+        var tmp = promptGo.AddComponent<TextMeshPro>();
+        var thaiFont = Resources.Load<TMP_FontAsset>("ThaiFont SDF");
+        if (thaiFont != null) tmp.font = thaiFont;
+        tmp.text = "[F] เข้าบ้านป้าคำ";
+        tmp.fontSize = 3.0f;
+        tmp.color = new Color(1.0f, 0.90f, 0.48f, 1f);
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.rectTransform.sizeDelta = new Vector2(4.2f, 0.9f);
+        portal.worldPrompt = tmp;
     }
 
     // -------------------------------------------------------------------------

@@ -230,3 +230,17 @@ Updated: 2026-10-16 (Asia/Bangkok)
 - สถานะ Git & สิ่งที่เหลือเมื่อกลับมาทำต่อ:
   - ผูกโฟลเดอร์เข้ากับ `https://github.com/NongpandarX/mueang-nee-tong-wao.git` บนกิ่ง `thananchai` + เปิด Git LFS และ Commit งานล่าสุดไว้ครบแล้ว
   - ขั้นตอนถัดไปเมื่อกลับมาทำต่อ: (1) กด `Push origin` ใน GitHub Desktop เพื่อส่งกิ่ง `thananchai` ขึ้น GitHub, (2) กด `เมืองนี้ต้องเว้า > Validate Main Scene in Play Mode` / `Capture Rural Village Views` ตรวจฉบับ Master Edition หลังบิลด์ล่าสุด, และ (3) พัฒนาเควสต์/NPC บทที่ 2 ตามหมุดใน `08_Chapter2_Expansion_Anchors`
+
+
+## 2026-12-15 — ฉากในบ้านป้าคำ `PaKhamHouseInterior.unity` & เชื่อมต่อหมู่บ้าน (Branch: `thananchai`)
+- สร้างฉากภายในบ้านไทยอีสานแบบเต็มรูปแบบ `Assets/Scenes/PaKhamHouseInterior.unity` ผ่าน `Assets/Editor/PaKhamHouseInteriorBuilder.cs` (เมนู `เมืองนี้ต้องเว้า > Build Pa Kham House Interior Scene`) เชื่อมเรื่องราว **ฉากที่ 1 (ย้ายเข้าบ้านใหม่)** และ **ฉากที่ 6 (กินตำซั่วช่วงเย็นกับป้าคำ)**
+- นำเข้าโมเดลเฟอร์นิเจอร์และพร็อพ PBR สัญญาอนุญาต **CC0** จาก Poly Haven จำนวน **55 โมเดล** + พื้นผิว PBR **7 ชุด** (`Assets/Art/PaKhamHouse/PolyHaven/`) พร้อมสร้างพร็อพไทยเฉพาะทาง **6 ชิ้น** (`thai_kratip`, `thai_food_cover`, `thai_triangle_pillow`, `thai_somtam_platter`, `thai_water_jar_ong`, `thai_buddha_statue`) และงานศิลปะไทย **4 ชิ้น** (ผ้าลายขิดอีสาน, ภาพสีน้ำหมู่บ้านบ้านบัว, เสื่อกกอีสาน, ปฏิทินไทยย้อนยุค)
+- พัฒนาระบบเล่นจริงสำหรับฉากในบ้านครบชุด:
+  - `IndoorHouseController.cs`: เดิน WASD (`PlayerWalkAnimator`), กล้อง 3rd-Person กันทะลุผนังด้วย `SphereCast`, สลับมุมมอง 1st-Person (`[V]`), สำรวจสิ่งของวัฒนธรรมไทย/คำศัพท์อีสาน 15 จุด (`[E]`) พร้อม HUD ภาษาไทย, และประตูกลับหมู่บ้าน
+  - `HouseAmbientLife.cs`: พัดลมเพดานหมุนจริง, โคมไฟแสงอุ่นกระพริบเบาๆ, ปุ่ม `[L]` สลับแสงช่วงบ่าย ↔ ช่วงเย็นกินตำซั่ว
+  - `VillageHouseDoorPortal.cs`: เพิ่มจุด `[F] เข้าบ้านป้าคำ` ที่หน้าบันไดบ้านป้าคำใน `BanBuaVillageAssets.unity` (ไม่รบกวนเควส `[E]` เดิม) และลงทะเบียนทั้ง 2 ฉากใน `EditorBuildSettings`
+- ผลการตรวจสอบอัตโนมัติและการตรวจภาพทั้ง 8 มุม (`Logs/House_01..08.png`) ผ่าน 100%:
+  - `HOUSE_STATIC_AUDIT_PASSED`: 0 missing scripts, 0 broken/magenta shaders, 16/16 hero furniture full-size & grounded (`minY = -0.002`), 2/2 characters grounded (`1.72–1.76m`), 0 foliage clipping inside house
+  - `HOUSE_PLAY_VALIDATION_PASSED`: เดินได้ครบทั้ง 5 โซน, ชนผนังไม่ทะลุ, 15 interactive props, สลับแสงบ่าย/เย็นสำเร็จ
+  - `FIRST_MEAL_GAME_PASSED`: ยืนยันเควสหลักใน `BanBuaVillageAssets.unity` ยังผ่านครบ 100% หลังเพิ่มจุดเข้าบ้าน
+- เขียนคู่มือส่งต่อคู่โปรเจกต์ที่ `HOUSE_INTERIOR_GUIDE.md` และคอมมิตงานทั้งหมดลงกิ่ง `thananchai`
